@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Shortener</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+      background: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #222;
+    }
+
+    .box {
+      width: 420px;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    p {
+      margin-top: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #000;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f3f3f3;
+      border-radius: 6px;
+      font-size: 14px;
+      word-break: break-all;
+    }
+
+    a {
+      color: #222;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Shorten your link</h2>
+    <p>Paste a long URL and get a shorter one you can share easily.</p>
+
+    <input id="url" placeholder="https://example.com/very-long-link" />
+
+    <button onclick="shorten()">Shorten</button>
+
+    <div id="resultBox" class="result" style="display:none;">
+      <a id="output" target="_blank"></a>
+    </div>
+  </div>
+
+  <script>
+    async function shorten() {
+      const url = document.getElementById("url").value;
+
+      if (!url) {
+        alert("Please enter a link");
+        return;
+      }
+
+      const res = await fetch("http://localhost:3000/shorten", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url })
+      });
+
+      const data = await res.json();
+
+      const box = document.getElementById("resultBox");
+      const output = document.getElementById("output");
+
+      box.style.display = "block";
+      output.innerText = data.shortUrl;
+      output.href = data.shortUrl;
+    }
+  </script>
+
+</body>
+</html>
